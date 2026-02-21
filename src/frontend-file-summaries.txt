@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, QueryClientProvider, and ProfileSetupModal wrapper, defining all routes including catalog, cart, checkout, order history, admin panel, and admin orders.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including products, orders, user profiles, admin checks, and product management with proper state management, invalidation, and authentication-aware queries.",
+  "frontend/src/context/CartContext.tsx": "React Context provider for global shopping cart state management with localStorage persistence, providing methods to add, update, remove items and calculate totals.",
+  "frontend/src/components/Layout.tsx": "Main layout component with header containing logo, navigation links (Shop, Catalog, Orders, Admin), LoginButton, cart icon, and footer with social links and caffeine.ai attribution.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card component displaying product image, name, description, price, category badge, and add-to-cart button with hover effects and toast notifications.",
+  "frontend/src/components/SearchBar.tsx": "Search and filter component with debounced text input and category dropdown (All, Keys, Accessories) for real-time product filtering.",
+  "frontend/src/pages/ProductCatalog.tsx": "Main catalog page with hero banner, search bar integration, and responsive product grid displaying all products with loading states and empty state handling.",
+  "frontend/src/pages/ProductDetail.tsx": "Individual product detail page showing large product image, full description, price, category badge, and add-to-cart functionality with back navigation.",
+  "frontend/src/pages/Cart.tsx": "Shopping cart page displaying cart items with quantity controls, remove buttons, order summary, and checkout navigation with empty cart state.",
+  "frontend/src/pages/Checkout.tsx": "Checkout form that pre-fills shipping information from authenticated user's profile when available, maintains guest checkout functionality, and associates orders with logged-in users automatically.",
+  "frontend/src/pages/OrderConfirmation.tsx": "Order confirmation page displaying success message, order ID, and clearing cart on mount with navigation back to catalog.",
+  "frontend/src/index.css": "Global styles with warm earth-tone OKLCH color system for both light and dark modes, featuring browns, tans, and terracotta colors for a professional, trustworthy aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Playfair Display serif font for headings, Inter sans-serif for body text, and custom color tokens matching the warm earth-tone design system.",
+  "frontend/src/components/LoginButton.tsx": "Login/logout button component using Internet Identity with proper error handling, query cache clearing on logout, and loading states during authentication.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal component that prompts first-time authenticated users to set up their profile with name, email, and address, preventing modal flash with proper actor dependency handling.",
+  "frontend/src/components/AdminGuard.tsx": "Route guard component that checks admin permissions and displays access denied screen for non-admin users with loading states during permission verification.",
+  "frontend/src/components/ProductForm.tsx": "Reusable form component for creating and editing products with fields for name, description, price, category, and image upload placeholder with validation and submission handling.",
+  "frontend/src/pages/OrderHistory.tsx": "Order history page displaying authenticated user's orders with order details, product items, totals, and empty state messaging when no orders exist.",
+  "frontend/src/pages/AdminPanel.tsx": "Admin panel page with tabs for product management and orders, displaying product list with edit functionality and create new product form, wrapped with AdminGuard for access control.",
+  "frontend/src/pages/AdminOrders.tsx": "Admin orders page displaying all customer orders in a table format with order details, customer information, and product items, sorted by most recent first and wrapped with AdminGuard."
+}

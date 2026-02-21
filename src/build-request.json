@@ -1,0 +1,143 @@
+{
+  "kind": "build_request",
+  "title": "Add customer accounts and admin panel with authentication",
+  "projectName": "KeyShop",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Implement customer account authentication system allowing users to register and log in to save their information, view order history, and track purchases",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-final"
+        ],
+        "quotes": [
+          "Both"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can register for an account",
+        "Users can log in and log out",
+        "Authenticated users can view their order history",
+        "User information is persisted between sessions",
+        "Orders are associated with authenticated user accounts"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create admin authentication system with separate admin login that restricts access to administrative functions",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-final"
+        ],
+        "quotes": [
+          "you should add admin login and access"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin users can log in with admin credentials",
+        "Admin authentication is separate from customer authentication",
+        "Only authenticated admins can access admin panel features",
+        "Admin session is maintained securely"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build admin panel interface for managing products with ability to manually upload product images and set prices",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-final"
+        ],
+        "quotes": [
+          "admin login and access to post images and prices manually"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin panel has a product management interface",
+        "Admins can upload product images through the UI",
+        "Admins can manually set and update product prices",
+        "Admins can add new products with all required fields",
+        "Admins can edit existing product information"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement backend functionality for admins to create and update products including storing uploaded images and price data",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-final"
+        ],
+        "quotes": [
+          "post images and prices manually"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend accepts image uploads from admin users",
+        "Product creation and updates are restricted to admin users only",
+        "Images are stored and retrievable for product display",
+        "Price updates persist in the backend storage",
+        "Product data modifications are properly validated"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add admin order management view allowing admins to view all customer orders and order details",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-final"
+        ],
+        "quotes": [
+          "admin login and access"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admins can view a list of all orders",
+        "Order list displays key information like order ID, customer, date, and total",
+        "Admins can view detailed information for individual orders",
+        "Orders are sorted by date with most recent first"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Update existing checkout flow to associate orders with authenticated customer accounts when users are logged in",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-final"
+        ],
+        "quotes": [
+          "Both"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logged-in customers have orders automatically linked to their account",
+        "Guest checkout remains available for non-authenticated users",
+        "Order history displays all orders placed by the authenticated customer",
+        "Customer shipping information is pre-filled from account data when available"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication - do not integrate third-party auth providers",
+    "Maintain existing shopping cart functionality during authentication implementation",
+    "Preserve existing product catalog, cart, and checkout pages",
+    "Keep all Motoko logic in the single main actor file (backend/main.mo)",
+    "Do not modify immutable frontend paths: useInternetIdentity hooks, useActor.ts, main.tsx, or components/ui directory"
+  ],
+  "nonGoals": [
+    "Inventory tracking system",
+    "Advanced order status workflows (processing, shipping, delivered)",
+    "Email notifications for orders",
+    "Customer profile editing beyond basic account information",
+    "Multi-admin role permissions or admin hierarchy"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

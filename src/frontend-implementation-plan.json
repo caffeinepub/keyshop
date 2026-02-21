@@ -1,0 +1,169 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add customer accounts and admin panel with authentication",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "summary": "Implement customer account authentication system with registration, login, and order history tracking",
+      "acceptanceCriteria": [
+        "Users can register for an account",
+        "Users can log in and log out",
+        "Authenticated users can view their order history",
+        "User information is persisted between sessions",
+        "Orders are associated with authenticated user accounts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component that prompts first-time users to set up their profile with name, email, and address fields after Internet Identity login. Use the authorization component to check if getCallerUserProfile returns null, then call saveCallerUserProfile with the entered data. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button component using the authorization component's useInternetIdentity hook. Follow the component's login implementation pattern with proper error handling and query cache clearing on logout. Display appropriate loading states during authentication. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderHistory.tsx",
+          "operation": "create",
+          "description": "Create an order history page that displays the authenticated user's orders by calling the getUserOrders backend capability. Show order ID, date, total amount, and product details in a list format. Include loading states and empty state messaging when no orders exist. Require user authentication to access this page."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add custom React Query hooks for user profile operations (useGetCallerUserProfile with proper actor dependency handling to prevent modal flash as shown in authorization component usage) and for fetching user orders (useGetUserOrders). Include appropriate query keys and enabled conditions."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add LoginButton component to the header navigation area. Add a conditional navigation link to 'Order History' that only appears when the user is authenticated. Import and use the useInternetIdentity hook to determine authentication state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the /order-history route in the router configuration. Wrap the application routes with ProfileSetupModal to handle first-time user profile setup after login. Ensure the modal only shows when user is authenticated but has no profile."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "modify",
+          "description": "Update checkout to pre-fill shipping information from the authenticated user's profile when available. Use useGetCallerUserProfile hook to fetch profile data and populate form fields with name, email, and address if the user is logged in. Maintain guest checkout functionality for non-authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create admin authentication system with separate admin login restricting access to administrative functions",
+      "acceptanceCriteria": [
+        "Admin users can log in with admin credentials",
+        "Admin authentication is separate from customer authentication",
+        "Only authenticated admins can access admin panel features",
+        "Admin session is maintained securely"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create a route guard component that checks if the current user has admin role using the authorization component's isCallerAdmin backend capability. Display an access denied screen for non-admin users. Show loading state while checking admin status. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a custom React Query hook useIsCallerAdmin that calls the isCallerAdmin backend capability and caches the result. Enable the query only when the actor is available and user is authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build admin panel interface for managing products with manual image upload and price setting capabilities",
+      "acceptanceCriteria": [
+        "Admin panel has a product management interface",
+        "Admins can upload product images through the UI",
+        "Admins can manually set and update product prices",
+        "Admins can add new products with all required fields",
+        "Admins can edit existing product information"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPanel.tsx",
+          "operation": "create",
+          "description": "Create the main admin panel page that displays a list of all products with edit and delete actions. Include a button to open the product creation form. Wrap the entire page content with AdminGuard to ensure only admin users can access it. Use the blob-storage component to support image uploads with ExternalBlob.fromBytes and display uploaded images using getDirectURL. Verify both the authorization and blob-storage component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProductForm.tsx",
+          "operation": "create",
+          "description": "Create a reusable form component for creating and editing products with fields for name, description, price, category, and image upload. Use the blob-storage component's ExternalBlob class for image handling with upload progress tracking via withUploadProgress. Include form validation and submission handling that calls createProduct or updateProduct backend capabilities. Display image previews using ExternalBlob's getDirectURL method. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add mutation hooks for product management: useCreateProduct and useUpdateProduct. Both mutations should invalidate the products query cache on success. Include proper error handling and loading states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the /admin route in the router configuration pointing to the AdminPanel page component."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add a conditional navigation link to 'Admin Panel' in the header that only appears when the user has admin role. Use the useIsCallerAdmin hook to determine visibility."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add admin order management view for viewing all customer orders and order details",
+      "acceptanceCriteria": [
+        "Admins can view a list of all orders",
+        "Order list displays key information like order ID, customer, date, and total",
+        "Admins can view detailed information for individual orders",
+        "Orders are sorted by date with most recent first"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminOrders.tsx",
+          "operation": "create",
+          "description": "Create an admin orders page that displays all customer orders by calling the getAllOrders backend capability. Show orders in a table format with columns for order ID, customer name, total amount, and order date. Include expandable rows or a detail view for viewing individual order items. Wrap with AdminGuard to restrict access to admin users only. Sort orders by most recent first."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a custom React Query hook useGetAllOrders that calls the getAllOrders backend capability. Enable the query only when the user is authenticated as an admin."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the /admin/orders route in the router configuration pointing to the AdminOrders page component."
+        },
+        {
+          "path": "frontend/src/pages/AdminPanel.tsx",
+          "operation": "modify",
+          "description": "Add a navigation link or tab to access the admin orders view from the main admin panel page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Update checkout flow to associate orders with authenticated customer accounts automatically",
+      "acceptanceCriteria": [
+        "Logged-in customers have orders automatically linked to their account",
+        "Guest checkout remains available for non-authenticated users",
+        "Order history displays all orders placed by the authenticated customer",
+        "Customer shipping information is pre-filled from account data when available"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "modify",
+          "description": "Update the order submission logic to detect if the user is authenticated using useInternetIdentity. When authenticated, the backend will automatically associate the order with the user's account via the caller principal. Ensure guest checkout continues to work for non-authenticated users. The placeOrder backend capability already handles the association when a user is logged in."
+        },
+        {
+          "path": "frontend/src/pages/OrderHistory.tsx",
+          "operation": "modify",
+          "description": "Ensure the order history page displays all orders returned by getUserOrders, including both historical orders and newly placed orders after checkout. Add appropriate messaging when the order list is empty."
+        }
+      ]
+    }
+  ]
+}
